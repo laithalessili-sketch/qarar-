@@ -1,0 +1,242 @@
+export interface Municipality {
+  id: string;
+  nameEn: string;
+  nameAr: string;
+  population: number;
+  area: number; // km²
+  lat: number;
+  lng: number;
+  type: 'urban' | 'industrial' | 'agricultural' | 'coastal' | 'military';
+  description: string;
+  keyFacilities: { schools: number; hospitals: number; airports: number; roads: number };
+  drainageCapacity: number; // % utilization
+  severity: 'very-high' | 'high' | 'medium' | 'low' | 'none';
+  precipitation: number; // mm/h
+  temperature: number; // °C
+  humidity: number; // %
+  windSpeed: number; // km/h
+  windDir: string;
+}
+
+export const MUNICIPALITIES: Municipality[] = [
+  {
+    id: 'dammam',
+    nameEn: 'Dammam',
+    nameAr: 'الدمام',
+    population: 1_247_000,
+    area: 680,
+    lat: 26.4207,
+    lng: 50.0888,
+    type: 'urban',
+    description: 'Capital city of Eastern Province, major commercial and administrative hub',
+    keyFacilities: { schools: 387, hospitals: 18, airports: 1, roads: 1240 },
+    drainageCapacity: 72,
+    severity: 'medium',
+    precipitation: 0.8,
+    temperature: 32,
+    humidity: 58,
+    windSpeed: 22,
+    windDir: 'NW',
+  },
+  {
+    id: 'al-ahsa',
+    nameEn: 'Al-Ahsa',
+    nameAr: 'الأحساء',
+    population: 1_134_000,
+    area: 25_000,
+    lat: 25.3874,
+    lng: 49.5865,
+    type: 'agricultural',
+    description: 'Largest governorate by area, UNESCO-listed oasis, major agricultural region',
+    keyFacilities: { schools: 412, hospitals: 14, airports: 1, roads: 2180 },
+    drainageCapacity: 45,
+    severity: 'low',
+    precipitation: 0.2,
+    temperature: 34,
+    humidity: 42,
+    windSpeed: 18,
+    windDir: 'W',
+  },
+  {
+    id: 'jubail',
+    nameEn: 'Al Jubail',
+    nameAr: 'الجبيل',
+    population: 344_000,
+    area: 1040,
+    lat: 27.0174,
+    lng: 49.6581,
+    type: 'industrial',
+    description: "World's largest industrial city, home to SABIC and major petrochemical complexes",
+    keyFacilities: { schools: 98, hospitals: 7, airports: 0, roads: 560 },
+    drainageCapacity: 61,
+    severity: 'medium',
+    precipitation: 1.2,
+    temperature: 30,
+    humidity: 64,
+    windSpeed: 27,
+    windDir: 'N',
+  },
+  {
+    id: 'qatif',
+    nameEn: 'Al Qatif',
+    nameAr: 'القطيف',
+    population: 513_000,
+    area: 800,
+    lat: 26.5583,
+    lng: 50.0136,
+    type: 'coastal',
+    description: 'Coastal city with major oil infrastructure and historical significance',
+    keyFacilities: { schools: 156, hospitals: 9, airports: 0, roads: 720 },
+    drainageCapacity: 78,
+    severity: 'high',
+    precipitation: 1.8,
+    temperature: 31,
+    humidity: 71,
+    windSpeed: 24,
+    windDir: 'NW',
+  },
+  {
+    id: 'dhahran',
+    nameEn: 'Dhahran',
+    nameAr: 'الظهران',
+    population: 149_000,
+    area: 70,
+    lat: 26.2919,
+    lng: 50.1504,
+    type: 'industrial',
+    description: 'Headquarters of Saudi Aramco, KFUPM, and major oil facilities',
+    keyFacilities: { schools: 42, hospitals: 4, airports: 1, roads: 190 },
+    drainageCapacity: 52,
+    severity: 'medium',
+    precipitation: 0.6,
+    temperature: 33,
+    humidity: 55,
+    windSpeed: 20,
+    windDir: 'NW',
+  },
+  {
+    id: 'khobar',
+    nameEn: 'Al Khobar',
+    nameAr: 'الخبر',
+    population: 497_000,
+    area: 150,
+    lat: 26.2172,
+    lng: 50.1971,
+    type: 'urban',
+    description: 'Major commercial hub, home to King Fahd Causeway to Bahrain',
+    keyFacilities: { schools: 178, hospitals: 11, airports: 0, roads: 580 },
+    drainageCapacity: 65,
+    severity: 'medium',
+    precipitation: 0.9,
+    temperature: 32,
+    humidity: 63,
+    windSpeed: 21,
+    windDir: 'NW',
+  },
+  {
+    id: 'hafr-batin',
+    nameEn: 'Hafr Al-Batin',
+    nameAr: 'حفر الباطن',
+    population: 212_000,
+    area: 1760,
+    lat: 28.4345,
+    lng: 45.9663,
+    type: 'military',
+    description: 'Northern city, major military base, King Khalid Military City nearby',
+    keyFacilities: { schools: 87, hospitals: 5, airports: 1, roads: 640 },
+    drainageCapacity: 38,
+    severity: 'none',
+    precipitation: 0.0,
+    temperature: 30,
+    humidity: 28,
+    windSpeed: 30,
+    windDir: 'W',
+  },
+  {
+    id: 'ras-tanura',
+    nameEn: 'Ras Tanura',
+    nameAr: 'رأس تنورة',
+    population: 82_000,
+    area: 180,
+    lat: 26.7220,
+    lng: 50.0388,
+    type: 'coastal',
+    description: 'World\'s largest oil export terminal, key Aramco facility on Gulf coast',
+    keyFacilities: { schools: 28, hospitals: 3, airports: 0, roads: 120 },
+    drainageCapacity: 70,
+    severity: 'high',
+    precipitation: 2.1,
+    temperature: 30,
+    humidity: 75,
+    windSpeed: 26,
+    windDir: 'N',
+  },
+  {
+    id: 'khafji',
+    nameEn: 'Al Khafji',
+    nameAr: 'الخفجي',
+    population: 54_000,
+    area: 960,
+    lat: 28.4167,
+    lng: 48.5000,
+    type: 'coastal',
+    description: 'Northernmost coastal city, oil production, border with Kuwait',
+    keyFacilities: { schools: 22, hospitals: 2, airports: 0, roads: 280 },
+    drainageCapacity: 42,
+    severity: 'low',
+    precipitation: 0.3,
+    temperature: 28,
+    humidity: 48,
+    windSpeed: 32,
+    windDir: 'W',
+  },
+  {
+    id: 'abqaiq',
+    nameEn: 'Abqaiq',
+    nameAr: 'بقيق',
+    population: 78_000,
+    area: 340,
+    lat: 25.9342,
+    lng: 49.6683,
+    type: 'industrial',
+    description: 'World\'s largest crude oil processing facility operated by Saudi Aramco',
+    keyFacilities: { schools: 31, hospitals: 3, airports: 0, roads: 240 },
+    drainageCapacity: 55,
+    severity: 'low',
+    precipitation: 0.1,
+    temperature: 35,
+    humidity: 38,
+    windSpeed: 16,
+    windDir: 'SW',
+  },
+];
+
+export const SEVERITY_COLORS: Record<string, string> = {
+  'very-high': '#7F1D1D',
+  'high': '#EF4444',
+  'medium': '#EAB308',
+  'low': '#22C55E',
+  'none': '#6B7280',
+};
+
+export const SEVERITY_BG: Record<string, string> = {
+  'very-high': 'bg-red-900/40 text-red-300 border-red-800',
+  'high': 'bg-red-600/30 text-red-400 border-red-600',
+  'medium': 'bg-yellow-600/30 text-yellow-300 border-yellow-600',
+  'low': 'bg-green-600/30 text-green-400 border-green-600',
+  'none': 'bg-gray-600/30 text-gray-400 border-gray-600',
+};
+
+export const SEVERITY_LABEL: Record<string, string> = {
+  'very-high': 'Very High',
+  'high': 'High',
+  'medium': 'Medium',
+  'low': 'Low',
+  'none': 'No Impact',
+};
+
+export function getSeverityCounts() {
+  const counts = { 'very-high': 0, 'high': 0, 'medium': 0, 'low': 0, 'none': 0 };
+  MUNICIPALITIES.forEach(m => { counts[m.severity]++; });
+  return counts;
+}
